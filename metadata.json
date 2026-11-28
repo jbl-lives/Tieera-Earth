@@ -1,0 +1,6 @@
+{
+  "name": "Tierra — Meditation & Stillness",
+  "description": "A calm Material Design 3 meditation app with guided sessions, a paced breathing coach, an ambient soundscape timer, mood check-ins, and a local reflection journal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
