@@ -1,0 +1,43 @@
+name: Build Tierra Earth Flutter APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+          cache: true
+
+      - name: Get Dependencies
+        run: |
+          cd tierra_earth_flutter
+          flutter pub get
+
+      - name: Build Android APK
+        run: |
+          cd tierra_earth_flutter
+          flutter build apk --release --split-per-abi=false
+
+      - name: Upload Tierra Earth Flutter APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tierra-Earth-Flutter-Release-APK
+          path: tierra_earth_flutter/build/app/outputs/flutter-apk/app-release.apk
